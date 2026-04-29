@@ -137,7 +137,7 @@ PhysicCal/
 ## 📬 联系我们
 
 - **开发者**：杨怀远（北京工业大学 应用物理学 2023 级）
-- **邮箱**：[chasingstars2027@163.com](mailto:chasingstars2027@163.com)
+- **邮箱**：[huaiyuan.me@outlook.com](mailto:huaiyuan.me@outlook.com)
 - **GitHub Issues**：[提交问题或建议](https://github.com/yhy20/PhysicCal/issues)
 
 ---
