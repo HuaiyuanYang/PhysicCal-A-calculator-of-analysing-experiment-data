@@ -1,0 +1,40 @@
+# Python 字节码缓存
+__pycache__/
+*.py[cod]
+
+# 构建目录
+build/
+*.spec
+
+# 可执行文件输出目录
+dist/
+!dist/PhysicCal_v2.exe
+!dist/PhysicCal_v3.exe
+!dist/README.txt
+
+# 生成的 PDF / HTML 报告
+Report.pdf
+Report.html
+
+# 测试文件
+test_*.png
+test_*.pdf
+
+# IDE 配置文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 虚拟环境
+.env
+venv/
+.venv/
+
+# 操作系统文件
+Thumbs.db
+.DS_Store
+
+# 日志文件
+*.log

@@ -1,0 +1,54 @@
+"""
+测试不同字体对特殊字符的支持
+"""
+import os
+from fpdf import FPDF
+from fpdf.enums import XPos, YPos
+
+test_chars = [
+    ("上划线", "\u0304"),
+    ("下标p", "\u209a"),
+    ("上标2", "\u00b2"),
+    ("偏导", "\u2202"),
+    ("平方根", "\u221a"),
+    ("求和", "\u2211"),
+    ("Delta", "\u0394"),
+    ("pi", "\u03c0"),
+    ("乘号", "\u00d7"),
+    ("箭头", "\u2192"),
+]
+
+fonts_to_test = [
+    ("SimSun", "C:/Windows/Fonts/simsun.ttc"),
+    ("SimHei", "C:/Windows/Fonts/simhei.ttf"),
+    ("MSYH", "C:/Windows/Fonts/msyh.ttc"),
+    ("SimKai", "C:/Windows/Fonts/simkai.ttf"),
+]
+
+for font_name, font_path in fonts_to_test:
+    pdf = FPDF()
+    pdf.add_page()
+    pdf.add_font("test", "", font_path)
+    pdf.set_font("test", "", 14)
+    
+    pdf.cell(0, 10, f"字体: {font_name} ({font_path})", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.ln(5)
+    
+    missing = []
+    for label, char in test_chars:
+        try:
+            pdf.cell(0, 8, f"  {label}: {char}", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+        except Exception as e:
+            missing.append(label)
+    
+    pdf.ln(5)
+    if missing:
+        pdf.cell(0, 8, f"  缺失字符: {', '.join(missing)}", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    else:
+        pdf.cell(0, 8, "  所有字符支持良好", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    
+    output_path = f"font_test_{font_name}.pdf"
+    pdf.output(output_path)
+    print(f"{font_name}: 已生成 {output_path} ({os.path.getsize(output_path)} bytes)")
+
+print("\n测试完成！")

@@ -1,0 +1,19 @@
+# ===== PhysicCal 核心依赖 =====
+
+# GUI 界面
+PyQt5>=5.15.0
+
+# 符号数学计算（公式解析、偏导数计算）
+sympy>=1.12
+
+# PDF 报告生成（通过浏览器将 HTML 转为矢量 PDF）
+playwright>=1.40.0
+
+# ===== PDF 生成依赖说明 =====
+# Playwright 默认使用系统已安装的 Microsoft Edge 浏览器，
+# 无需执行 `playwright install chromium`。
+# 如需在其他操作系统运行，请安装 Chrome/Chromium 并设置：
+#   browser = p.chromium.launch(channel="chrome", headless=True)
+
+# ===== 打包工具（不运行程序时不需要） =====
+# pyinstaller>=6.0.0
